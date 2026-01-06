@@ -1,0 +1,799 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 видов CSS анимаций</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a3d9ff;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .animation-showcase {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .animation-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #92fe9d;
+            text-align: center;
+        }
+        
+        .demo-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+        }
+        
+        .controls {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .animation-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .animation-btn {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .animation-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .animation-btn.active {
+            background: linear-gradient(90deg, #00c9ff, #92fe9d);
+            color: #0f2027;
+            box-shadow: 0 5px 15px rgba(0, 201, 255, 0.4);
+        }
+        
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+        
+        .animation-description {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+        
+        .code-display {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .code-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #92fe9d;
+        }
+        
+        .copy-btn {
+            background: #00c9ff;
+            color: #0f2027;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #92fe9d;
+        }
+        
+        pre {
+            color: #f8f8f2;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .css-property {
+            color: #66d9ef;
+        }
+        
+        .css-value {
+            color: #a6e22e;
+        }
+        
+        .css-selector {
+            color: #f92672;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #a3d9ff;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Анимации */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        
+        @keyframes flip {
+            0% { transform: perspective(400px) rotateY(0); }
+            100% { transform: perspective(400px) rotateY(360deg); }
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes slideOut {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes rainbow {
+            0% { background: #ff0000; }
+            14% { background: #ff7f00; }
+            28% { background: #ffff00; }
+            42% { background: #00ff00; }
+            57% { background: #0000ff; }
+            71% { background: #4b0082; }
+            85% { background: #9400d3; }
+            100% { background: #ff0000; }
+        }
+        
+        @keyframes typing {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes swing {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(-10deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        @keyframes wave {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(5px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes zoomIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            20%, 100% { transform: scale(1); }
+        }
+        
+        @keyframes neonGlow {
+            0%, 100% { 
+                box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00c9ff, 0 0 20px #00c9ff;
+            }
+            50% { 
+                box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #92fe9d, 0 0 40px #92fe9d;
+            }
+        }
+        
+        @keyframes rotate3D {
+            0% { transform: rotate3d(1, 1, 0, 0deg); }
+            100% { transform: rotate3d(1, 1, 0, 360deg); }
+        }
+        
+        @keyframes elastic {
+            0% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.75); }
+            40% { transform: scaleX(0.75) scaleY(1.25); }
+            60% { transform: scaleX(1.15) scaleY(0.85); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Классы для применения анимаций */
+        .pulse { animation: pulse 2s infinite; }
+        .bounce { animation: bounce 1s infinite; }
+        .spin { animation: spin 3s linear infinite; }
+        .shake { animation: shake 0.8s infinite; }
+        .flip { animation: flip 2s infinite; }
+        .fade-in-out { animation: fadeInOut 2s infinite; }
+        .slide-in { animation: slideIn 2s infinite alternate; }
+        .slide-out { animation: slideOut 2s infinite alternate; }
+        .rainbow { animation: rainbow 5s infinite; }
+        .typing { 
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end) infinite alternate, blink 0.75s step-end infinite;
+        }
+        .swing { animation: swing 2s infinite; }
+        .wave { animation: wave 1.5s infinite; }
+        .zoom-in { animation: zoomIn 2s infinite alternate; }
+        .float { animation: float 3s infinite ease-in-out; }
+        .gradient-shift { 
+            background: linear-gradient(45deg, #6a11cb, #2575fc, #00c9ff, #92fe9d);
+            background-size: 400% 400%;
+            animation: gradientShift 5s infinite;
+        }
+        .heartbeat { animation: heartbeat 1.5s infinite; }
+        .neon-glow { animation: neonGlow 1.5s infinite alternate; }
+        .rotate-3d { animation: rotate3D 4s infinite linear; }
+        .elastic { animation: elastic 1.5s infinite; }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .animation-selector {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>20 видов CSS анимаций</h1>
+            <p class="subtitle">Интерактивная демонстрация различных типов CSS-анимаций. Нажмите на любую кнопку, чтобы увидеть анимацию и её CSS-код.</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="animation-showcase">
+                <h2 class="animation-title" id="current-animation-name">Пульсация</h2>
+                <div class="demo-box" id="demo-box">
+                    CSS Анимация
+                </div>
+                <p id="current-animation-desc">Плавное увеличение и уменьшение элемента.</p>
+            </div>
+            
+            <div class="controls">
+                <h2>Выберите анимацию:</h2>
+                <div class="animation-selector" id="animation-selector">
+                    <!-- Кнопки будут добавлены через JavaScript -->
+                </div>
+                
+                <div class="animation-description">
+                    <h3>Описание анимации:</h3>
+                    <p id="animation-description-text">Эта анимация создает эффект пульсации, плавно увеличивая и уменьшая размер элемента. Используется для привлечения внимания к важным элементам интерфейса.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="code-display">
+            <div class="code-title">
+                <h3>CSS код выбранной анимации:</h3>
+                <button class="copy-btn" id="copy-btn">
+                    <i class="fas fa-copy"></i> Копировать код
+                </button>
+            </div>
+            <pre><code id="css-code">@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}</code></pre>
+        </div>
+        
+        <footer>
+            <p>Демонстрация 20 видов CSS анимаций. Создано с использованием HTML, CSS и JavaScript.</p>
+            <p>Используйте эти анимации для улучшения пользовательского интерфейса ваших веб-проектов.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Данные об анимациях
+        const animations = [
+            {
+                id: 'pulse',
+                name: 'Пульсация',
+                description: 'Плавное увеличение и уменьшение элемента. Используется для привлечения внимания к важным элементам интерфейса.',
+                cssCode: `@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}`
+            },
+            {
+                id: 'bounce',
+                name: 'Отскок',
+                description: 'Элемент подпрыгивает вверх и возвращается в исходное положение. Часто используется для индикации загрузки или призывов к действию.',
+                cssCode: `@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+.bounce {
+  animation: bounce 1s infinite;
+}`
+            },
+            {
+                id: 'spin',
+                name: 'Вращение',
+                description: 'Бесконечное вращение элемента. Часто используется для индикаторов загрузки.',
+                cssCode: `@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 3s linear infinite;
+}`
+            },
+            {
+                id: 'shake',
+                name: 'Встряска',
+                description: 'Быстрое движение элемента из стороны в сторону. Используется для обозначения ошибки или предупреждения.',
+                cssCode: `@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.shake {
+  animation: shake 0.8s infinite;
+}`
+            },
+            {
+                id: 'flip',
+                name: 'Переворот',
+                description: '3D-переворот элемента вокруг оси Y. Создает эффект объемного вращения.',
+                cssCode: `@keyframes flip {
+  0% { transform: perspective(400px) rotateY(0); }
+  100% { transform: perspective(400px) rotateY(360deg); }
+}
+
+.flip {
+  animation: flip 2s infinite;
+}`
+            },
+            {
+                id: 'fade-in-out',
+                name: 'Появление/исчезновение',
+                description: 'Плавное изменение прозрачности элемента от полупрозрачного к полностью видимому и обратно.',
+                cssCode: `@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.fade-in-out {
+  animation: fadeInOut 2s infinite;
+}`
+            },
+            {
+                id: 'slide-in',
+                name: 'Скольжение внутрь',
+                description: 'Элемент перемещается с левой стороны за пределы экрана к своему нормальному положению.',
+                cssCode: `@keyframes slideIn {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+.slide-in {
+  animation: slideIn 2s infinite alternate;
+}`
+            },
+            {
+                id: 'slide-out',
+                name: 'Скольжение наружу',
+                description: 'Элемент перемещается из своего нормального положения за правую границу экрана.',
+                cssCode: `@keyframes slideOut {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+.slide-out {
+  animation: slideOut 2s infinite alternate;
+}`
+            },
+            {
+                id: 'rainbow',
+                name: 'Радуга',
+                description: 'Плавное изменение фона через все цвета радуги. Создает яркий, привлекающий внимание эффект.',
+                cssCode: `@keyframes rainbow {
+  0% { background: #ff0000; }
+  14% { background: #ff7f00; }
+  28% { background: #ffff00; }
+  42% { background: #00ff00; }
+  57% { background: #0000ff; }
+  71% { background: #4b0082; }
+  85% { background: #9400d3; }
+  100% { background: #ff0000; }
+}
+
+.rainbow {
+  animation: rainbow 5s infinite;
+}`
+            },
+            {
+                id: 'typing',
+                name: 'Печать текста',
+                description: 'Эффект печатающегося текста с мигающим курсором в конце. Имитация набора текста на клавиатуре.',
+                cssCode: `@keyframes typing {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(40, end) infinite alternate, blink 0.75s step-end infinite;
+}`
+            },
+            {
+                id: 'swing',
+                name: 'Качание',
+                description: 'Элемент качается из стороны в сторону, как маятник. Создает расслабляющий эффект.',
+                cssCode: `@keyframes swing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.swing {
+  animation: swing 2s infinite;
+}`
+            },
+            {
+                id: 'wave',
+                name: 'Волна',
+                description: 'Плавное движение элемента вверх и вниз, имитирующее волну. Часто используется для анимированных иконок.',
+                cssCode: `@keyframes wave {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(-10px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
+
+.wave {
+  animation: wave 1.5s infinite;
+}`
+            },
+            {
+                id: 'zoom-in',
+                name: 'Увеличение',
+                description: 'Плавное увеличение элемента из точки. Может использоваться для появления модальных окон или акцента на элементе.',
+                cssCode: `@keyframes zoomIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.zoom-in {
+  animation: zoomIn 2s infinite alternate;
+}`
+            },
+            {
+                id: 'float',
+                name: 'Парение',
+                description: 'Плавное перемещение элемента вверх и вниз, создающее эффект парения в воздухе.',
+                cssCode: `@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.float {
+  animation: float 3s infinite ease-in-out;
+}`
+            },
+            {
+                id: 'gradient-shift',
+                name: 'Градиентный сдвиг',
+                description: 'Плавное изменение градиентного фона с анимацией положения градиента. Создает динамичный визуальный эффект.',
+                cssCode: `@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-shift {
+  background: linear-gradient(45deg, #6a11cb, #2575fc, #00c9ff, #92fe9d);
+  background-size: 400% 400%;
+  animation: gradientShift 5s infinite;
+}`
+            },
+            {
+                id: 'heartbeat',
+                name: 'Сердцебиение',
+                description: 'Имитация биения сердца с помощью быстрого увеличения и уменьшения размера элемента.',
+                cssCode: `@keyframes heartbeat {
+  0% { transform: scale(1); }
+  5% { transform: scale(1.1); }
+  10% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  20%, 100% { transform: scale(1); }
+}
+
+.heartbeat {
+  animation: heartbeat 1.5s infinite;
+}`
+            },
+            {
+                id: 'neon-glow',
+                name: 'Неоновое свечение',
+                description: 'Пульсирующее неоновое свечение вокруг элемента. Создает эффект неоновой вывески.',
+                cssCode: `@keyframes neonGlow {
+  0%, 100% { 
+    box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00c9ff, 0 0 20px #00c9ff;
+  }
+  50% { 
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #92fe9d, 0 0 40px #92fe9d;
+  }
+}
+
+.neon-glow {
+  animation: neonGlow 1.5s infinite alternate;
+}`
+            },
+            {
+                id: 'rotate-3d',
+                name: '3D вращение',
+                description: 'Вращение элемента в трехмерном пространстве. Создает сложный визуальный эффект объемного вращения.',
+                cssCode: `@keyframes rotate3D {
+  0% { transform: rotate3d(1, 1, 0, 0deg); }
+  100% { transform: rotate3d(1, 1, 0, 360deg); }
+}
+
+.rotate-3d {
+  animation: rotate3D 4s infinite linear;
+}`
+            },
+            {
+                id: 'elastic',
+                name: 'Эластичная',
+                description: 'Элемент растягивается и сжимается, как пружина или резинка. Создает игривый, динамичный эффект.',
+                cssCode: `@keyframes elastic {
+  0% { transform: scale(1); }
+  30% { transform: scaleX(1.25) scaleY(0.75); }
+  40% { transform: scaleX(0.75) scaleY(1.25); }
+  60% { transform: scaleX(1.15) scaleY(0.85); }
+  100% { transform: scale(1); }
+}
+
+.elastic {
+  animation: elastic 1.5s infinite;
+}`
+            }
+        ];
+
+        // Иконки для кнопок
+        const icons = [
+            'fas fa-heartbeat', 'fas fa-basketball-ball', 'fas fa-sync-alt', 'fas fa-exclamation-triangle',
+            'fas fa-sync', 'fas fa-eye', 'fas fa-arrow-right', 'fas fa-arrow-left',
+            'fas fa-palette', 'fas fa-keyboard', 'fas fa-tree', 'fas fa-water',
+            'fas fa-search-plus', 'fas fa-cloud', 'fas fa-sliders-h', 'fas fa-heart',
+            'fas fa-lightbulb', 'fas fa-cube', 'fas fa-expand-alt'
+        ];
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            const demoBox = document.getElementById('demo-box');
+            const animationName = document.getElementById('current-animation-name');
+            const animationDescText = document.getElementById('animation-description-text');
+            const cssCode = document.getElementById('css-code');
+            const copyBtn = document.getElementById('copy-btn');
+            const animationSelector = document.getElementById('animation-selector');
+            
+            // Создаем кнопки для выбора анимаций
+            animations.forEach((animation, index) => {
+                const button = document.createElement('button');
+                button.className = `animation-btn ${index === 0 ? 'active' : ''}`;
+                button.innerHTML = `
+                    <i class="btn-icon ${icons[index] || 'fas fa-star'}"></i>
+                    ${animation.name}
+                `;
+                
+                button.addEventListener('click', () => {
+                    // Удаляем активный класс у всех кнопок
+                    document.querySelectorAll('.animation-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Добавляем активный класс к текущей кнопке
+                    button.classList.add('active');
+                    
+                    // Обновляем анимацию
+                    updateAnimation(animation);
+                });
+                
+                animationSelector.appendChild(button);
+            });
+            
+            // Функция обновления анимации
+            function updateAnimation(animation) {
+                // Удаляем все классы анимаций
+                demoBox.className = 'demo-box';
+                
+                // Добавляем новую анимацию
+                demoBox.classList.add(animation.id);
+                
+                // Обновляем название и описание
+                animationName.textContent = animation.name;
+                animationDescText.textContent = animation.description;
+                
+                // Обновляем CSS код
+                cssCode.textContent = animation.cssCode;
+            }
+            
+            // Копирование кода в буфер обмена
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(cssCode.textContent)
+                    .then(() => {
+                        const originalText = copyBtn.innerHTML;
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i> Скопировано!';
+                        copyBtn.style.background = '#92fe9d';
+                        
+                        setTimeout(() => {
+                            copyBtn.innerHTML = originalText;
+                            copyBtn.style.background = '#00c9ff';
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Ошибка копирования: ', err);
+                        alert('Не удалось скопировать код. Попробуйте снова.');
+                    });
+            });
+            
+            // Инициализируем первую анимацию
+            updateAnimation(animations[0]);
+        });
+    </script>
+</body>
+</html>
